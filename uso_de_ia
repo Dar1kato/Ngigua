@@ -28,4 +28,11 @@
 - **Cambios:**
   - `src/logic/multimedia.js`: Se crearon las funciones `obtenerRutaLocal`, `manejarErrorImagen` y `reproducirAudioConRespaldo` para priorizar la carga desde Firebase Storage y usar `public/img` o `public/audio` únicamente si falla la descarga.
 - **Revisión humana:** Pendiente
+## 2026-11-28 · Optimización de imágenes a WebP y limpieza de Firebase Storage
 
+- **Autor:** Omar Reyes
+- **Herramienta / modelo:** Gemini
+- **Prompt:** imagenes de la base de datos a web "
+- **Cambios:**
+  - Firebase Storage (`img/`) y Firestore (`palabras`): Se convirtieron 305 imágenes existentes y se enlazaron 17 imágenes adicionales con nombres dispares a formato `.webp` (reducción de peso de ~90%–99%), corrigiendo la entrada `Hichado` a `Hinchado`.
+- **Revisión humana:** Pendiente
