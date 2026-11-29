@@ -206,6 +206,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/styles/Glosario.css`: distribuir columnas y diseñar el botón de audio con ajustes responsivos.
 - **Revisión humana:** Pendiente
 
+<<<<<<< HEAD
 ## 2026-11-29 · Documentar arquitectura de lógica y datos
 
 - **Autor:** Daniel Peña
@@ -214,3 +215,129 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Cambios:**
   - `docs/03-arquitectura.md`: documentar los módulos de lógica y acceso a Firestore, incluyendo sus funciones exportadas.
 - **Revisión humana:** Pendiente
+=======
+## 2026-11-11 · Reestructuración del glosario con componente Ficha y corrección de campos inexistentes
+
+- **Autor:** Javier
+- **Herramienta / modelo:** Claude (claude.ai) / Claude Sonnet 5.5
+- **Prompt:** “Estructura el diseño de un componente reutilizable en `src/components` que presente cada palabra del vocabulario en formato de ficha, indicando la ubicación del archivo y su contenido, sin devolver el proyecto completo."
+- **Cambios:**
+  - `src/components/Glosario/Glosario.jsx`: Se detectó que leía `contenido.traduccion`, un campo que no existe en `data.json` (los campos son `ngigua` y `español`), por lo que las celdas salían vacías. Se corrigió la lectura de campos y se reemplazó la tabla por el nuevo componente. Se eliminó un `import { useState }` sin uso.
+  - `src/components/Ficha/Ficha.jsx`: Tarjeta que se voltea al hacer clic (ngigua al frente, español al reverso), con `<button>` para que funcione con teclado.
+  - `src/components/Ficha/Ficha.css` e `index.js`: Estilos, animación de giro y punto de entrada del componente.
+  - Se detectó que `Memorama.jsx` tenía el mismo error de campo (`contenido.traduccion`) y se indicó la corrección.
+- **Revisión humana:** Aprobada
+
+## 2026-11-11 · Guía para subir cambios a la rama de otro desarrollador
+
+- **Autor:** Javier
+- **Herramienta / modelo:** Claude (claude.ai) / Claude Sonnet 5.5
+- **Prompt:** “Ayudame con el procedimiento para integrar los cambios de la rama `dev` en la rama de otro desarrollador. (Todavía no he aprendido GitHub del todo)”
+- **Cambios:**
+  - Ninguno (consulta: explicación de commit y push a `dev`, Pull Request, `merge` y `cherry-pick` hacia la rama del otro desarrollador).
+- **Revisión humana:** Aprobada
+
+
+## 2026-11-12 · Ficha de proyecto y corrección de inconsistencias en la regla base de datos
+
+- **Autor:** Javier
+- **Herramienta / modelo:** Claude (claude.ai) / Claude Sonnet 5.5
+- **Prompt:** “Dame tu opinión sobre como la ficha de proyecto podría ser a partir del documento que te adjuntaré, que incluya: problema y usuario objetivo, roles y flujos de la demostración, historias de usuario indispensables, datos con su responsable y arquitectura de pantallas."
+- **Cambios:**
+  - Documento "Ficha de proyecto" (fuera de `src/`): Tema, problema, roles y flujo de demo, regla base, historias, datos con responsables y arquitectura de pantallas.
+  - Se corrigió el JSON de la regla base del markdown (faltaba una coma después de `"categoria"`).
+  - Se detectó una inconsistencia entre la regla base (`ng` y `es`) y el código (`ngigua` y `español`), que quedó registrada como pendiente por unificar.
+- **Revisión humana:** Aprobada
+
+## 2026-11-16 · Reestructuración del acceso de administrador con Firebase Authentication
+
+- **Autor:** Javier
+- **Herramienta / modelo:** Claude (claude.ai) / Claude Sonnet 5.5
+- **Prompt:** "Como podría ser el inicio de sesión que restrinja el acceso al panel de administración según el rol del usuario, separando la página de login (`pages`) del componente de formulario (`components`), conforme a la recomendación del equipo."
+- **Cambios:**
+  - Se reestructuró el acceso separando la página del formulario, como lo sugirió el equipo, y se agregó la verificación de rol: el usuario debe tener su documento en la colección `admins` de Firestore.
+  - `src/firebase.js`: Exporta `auth` con `getAuth(app)`.
+  - `src/logic/auth.js`: Inicio de sesión, cierre de sesión y verificación de rol.
+  - `src/components/FormularioLogin/`: Formulario de correo y contraseña con mensajes de error.
+  - `src/components/RutaProtegida/`: Envuelve la ruta `/admin` y redirige a `/login` si no hay un admin con sesión.
+  - `src/pages/Login.jsx`, `src/pages/Admin.jsx` y `src/App.jsx`: Uso del formulario, botón de cerrar sesión y ruta `/admin` protegida.
+  - Se indicaron los pasos en la consola de Firebase (activar correo/contraseña, crear el usuario, crear su documento en `admins` y la regla de lectura).
+  - Validación: no se probó contra el proyecto de Firebase del equipo.
+- **Revisión humana:** Aprobada
+
+
+## 2026-11-16 · Fix PARSE_ERROR: `await` fuera de una función async en Admin.jsx
+
+- **Autor:** Javier
+- **Herramienta / modelo:** Claude (claude.ai) / Claude Sonnet 5.5
+- **Prompt:** "Me dio el siguiente error de compilación al ejecutar `npm run dev`: [plugin:vite:oxc] Transform failed with 1 error: [PARSE_ERROR] `await` is only allowed within async functions and at the top levels of modules, en src/pages/Admin.jsx:12:5."
+- **Cambios:**
+  - `src/pages/Admin.jsx`: La función `salir` pasa a ser `async function salir()`, porque contiene un `await cerrarSesion()`.
+- **Revisión humana:** Aprobada
+
+
+## 2026-11-16 · Fix SyntaxError: "Illegal return statement" por estructura mezclada en Admin.jsx
+
+- **Autor:** Javier
+- **Herramienta / modelo:** Claude (claude.ai) / Claude Sonnet 5.5
+- **Prompt:** "Hay un error en consola `Admin.jsx:25 Uncaught SyntaxError: Illegal return statement`. Se adjunta el contenido del archivo, que presenta líneas de dos versiones distintas mezcladas."
+- **Cambios:**
+  - `src/pages/Admin.jsx`: Se reescribió el componente completo. El `return` había quedado fuera de la función `Admin` por una llave `}` de más, y faltaban `const navigate = useNavigate()` y la definición de `salir`. Los hooks y el `return` quedan dentro del componente.
+- **Revisión humana:** Aprobada
+
+
+## 2026-11-16 · Fix SyntaxError: `logic/auth.js` no exportaba `cerrarSesion`
+
+- **Autor:** Javier
+- **Herramienta / modelo:** Claude (claude.ai) / Claude Sonnet 5.5
+- **Prompt:** "Hay otro error en consola: `Admin.jsx:8 Uncaught SyntaxError: The requested module '/src/logic/auth.js' does not provide an export named 'cerrarSesion'`."
+- **Cambios:**
+  - `src/logic/auth.js`: Se reemplazó por la versión completa, con `iniciarSesion`, `cerrarSesion` y `escucharAdmin` exportadas. El archivo estaba incompleto o con otros nombres.
+- **Revisión humana:** Aprobada
+
+
+## 2026-11-16 · Fix SyntaxError: `firebase.js` no exportaba `auth`
+
+- **Autor:** Javier
+- **Herramienta / modelo:** Claude (claude.ai) / Claude Sonnet 5.5
+- **Prompt:** "Otro condenado error en consola: `auth.js:3 Uncaught SyntaxError: The requested module '/src/firebase.js' does not provide an export named 'auth'`."
+- **Cambios:**
+  - `src/firebase.js`: Se agregó `import { getAuth } from "firebase/auth"` y `export const auth = getAuth(app)`, que faltaban en la versión local.
+- **Revisión humana:** Aprobada
+
+
+## 2026-11-16 · Fix `auth/invalid-api-key` y pantalla en blanco por falta de `.env`
+
+- **Autor:** Javier
+- **Herramienta / modelo:** Claude (claude.ai) / Claude Sonnet 5.5
+- **Prompt:** "Ahora me puedes decir sobre este error en consola, con la aplicación en blanco: `Uncaught FirebaseError: Firebase: Error (auth/invalid-api-key). at getAuth (firebase.js:18:21)`."
+- **Cambios:**
+  - Ninguno en código (diagnóstico): `getAuth` valida la clave al arrancar, a diferencia de Firestore, y como no existía el archivo `.env` toda la app quedaba en blanco.
+  - Se indicó crear `.env` en la raíz con las variables `VITE_FB_*`, reiniciar Vite y mantener `.env` fuera de Git.
+- **Revisión humana:** Aprobada
+
+
+## 2026-11-17 · Fix PARSE_ERROR "Unexpected token" en firebase.js (carácter invisible)
+
+- **Autor:** Javier
+- **Herramienta / modelo:** Claude (claude.ai) / Claude Sonnet 5.5
+- **Prompt:** "Hola soy yo de nuevo, me puedes ayudar a entender este error `[PARSE_ERROR] Unexpected token` en `src/firebase.js:18:1` (`export const auth = getAuth(app);`), aunque el contenido del archivo, al revisarlo, parece sintácticamente correcto."
+- **Cambios:**
+  - Se comprobó que el código pegado era válido (parseó sin errores) y que un espacio de ancho cero antes de la línea 18 produce exactamente ese error.
+  - `src/firebase.js`: Se limpiaron los caracteres no visibles de la línea 18 (comando `sed` o reescribir la línea a mano). La causa probable fue un carácter invisible al copiar y pegar.
+- **Revisión humana:** Aprobada
+
+
+## 2026-11-18 · Reestructuración del panel de administración y corrección de archivos mal ubicados
+
+- **Autor:** Javier
+- **Herramienta / modelo:** Claude (claude.ai) / Claude Sonnet 5.5
+- **Prompt:** "Me puedes ayudar a combinar el diseño de la pantalla de login y de los widgets del panel de administración, sin implementar funcionalidades y señalando las que quedan pendientes, tomando como referencia dos imágenes de maqueta."
+- **Cambios:**
+  - Se reestructuró la pantalla de admin en una barra lateral y un contenido que cambia por sección, sin crear rutas nuevas.
+  - `src/components/BarraLateralAdmin/`, `PanelDiccionario/`, `TablaPalabras/`, `TarjetaEstadistica/` y `PanelEstadisticas/`: Componentes nuevos (búsqueda, tabla con fila seleccionable, botones Agregar, Modificar y Eliminar, y tarjetas de estadísticas).
+  - `src/pages/Admin.jsx` y `src/styles/Admin.css`: Cambio de sección. Las funciones aún sin hacer quedaron vacías y marcadas con `TODO`.
+  - Se eliminó `PanelHerramientas`, que dejó de usarse.
+  - Validación: se comprobó la sintaxis de los `.jsx` con `esbuild`.
+- **Revisión humana:** Aprobada
+>>>>>>> 8420d75 (Adicion a documentacion de uso de IA)
