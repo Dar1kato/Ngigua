@@ -12,10 +12,10 @@ Stack: React + Vite (JavaScript, JSX), ESLint.
 
 **Antes de modificar cualquier archivo del proyecto** (código, datos, configuración o documentación), lee los archivos dentro de la carpeta `docs/` para entender el contexto, los requerimientos y el modelo de datos.
 
-- Léelos todos, no solo los que parezcan relevantes: hoy incluyen `01-requirements.md` (historias de usuario y backlog MoSCoW) y `02-modelo-datos.md` (estructura de los datos), y pueden agregarse más.
-- Excepción: `docs/ai-usage-log.md` es solo de escritura (ver Regla 3). No necesitas leerlo completo.
+- Léelos todos, no solo los que parezcan relevantes: hoy incluyen `01-requerimientos.md` (historias de usuario y backlog MoSCoW), `02-modelo-datos.md` (estructura de los datos) y `03-arquitectura` (explicacion de funciones logicas y de datos), y pueden agregarse más.
+- Excepción: `docs/99-uso-de-IA.md` es solo de escritura (ver Regla 3). No necesitas leerlo completo.
 - Si lo que te piden contradice los documentos, o si los documentos no definen algo necesario (por ejemplo, nombres de campos o si `img` y `audio` son obligatorios), **avisa y pregunta** en lugar de asumir.
-- Respeta la prioridad MoSCoW de `01-requirements.md`: no implementes funcionalidades marcadas como *Won't Have* ni priorices *Could Have* sobre pendientes *Must Have* sin que se te pida.
+- Respeta la prioridad MoSCoW de `01-requerimientos.md`: no implementes funcionalidades marcadas como *Won't Have* ni priorices *Could Have* sobre pendientes *Must Have* sin que se te pida.
 
 ## Regla 2: leer el README de la carpeta antes de tocar `components/`, `data/` o `logic/`
 

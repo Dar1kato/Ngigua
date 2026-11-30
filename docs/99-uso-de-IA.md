@@ -21,7 +21,6 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 
 ## Entradas
 
-
 ## 2026-11-15 · Fix bug TypeError en Tabla.jsx (slice de undefined)
 
 - **Autor:** Daniel Peña
@@ -31,16 +30,14 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/components/Glosario/Tabla.jsx`: Agregado `return` implícito en el `useMemo` que llama a `filtrarDatos`; corregido el `.map()` del render para iterar objetos en vez de destructurar como arreglo; eliminado import no usado de `useEffect`
 - **Revisión humana:** Pendiente
 
-
 ## 2026-11-15 · Fix bug TypeError en Filtros.jsx (setBusqueda is not a function)
 
 - **Autor:** Daniel Peña
 - **Herramienta / modelo:** Antigravity / Claude Opus 4.6
-- **Prompt:** "Tengo el siguiente error en el componente de <Filtros />: Filtros.jsx:4 Uncaught TypeError: setBusqueda is not a function at onChange (Filtros.jsx:4:64)"
+- **Prompt:** "Tengo el siguiente error en el componente de `<Filtros />`: Filtros.jsx:4 Uncaught TypeError: setBusqueda is not a function at onChange (Filtros.jsx:4:64)"
 - **Cambios:**
   - `src/components/Glosario/Filtros.jsx`: Corregida la firma de la función para recibir props como objeto destructurado `{ busqueda, setBusqueda, categoria, setCategoria }` en vez de parámetros individuales
 - **Revisión humana:** Pendiente
-
 
 ## 2026-11-15 · Fix bug en handleIngresarLetra (letras siempre marcadas como malas)
 
@@ -52,7 +49,6 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/logic/ahorcado.js`: Corregido typo `lenght` → `length` en la guarda de longitud de `verificarLetra`
 - **Revisión humana:** Pendiente
 
-
 ## 2026-11-15 · Input controlado para formulario de letras en Ahorcado
 
 - **Autor:** Daniel Peña
@@ -61,7 +57,6 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Cambios:**
   - `src/components/Juegos/Ahorcado/JuegoAhorcado.jsx`: Agregado estado `inputLetra` para hacer el input controlado; se limpia con `setInputLetra("")` después de procesar la letra; añadido `value={inputLetra}` y `maxLength={1}` al input
 - **Revisión humana:** Pendiente
-
 
 ## 2026-11-15 · Diagnóstico de estado del botón de reset en Ahorcado
 
@@ -72,7 +67,6 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - Ninguno (consulta y diagnóstico: explicación de la condición booleana en el atributo `disabled` de `JuegoAhorcado.jsx` y correcciones en los valores de retorno de `checkDerrota` y `checkVictoria` en `ahorcado.js`)
 - **Revisión humana:** Pendiente
 
-
 ## 2026-11-16 · Diagnóstico de TypeError en Abecedario.jsx (prop letrasUsadas undefined)
 
 - **Autor:** Daniel Peña
@@ -81,7 +75,6 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Cambios:**
   - Ninguno (consulta y diagnóstico: identificación de discrepancia en el nombre de la prop `letrasEncontradas` vs `letrasUsadas` entre `JuegoAhorcado.jsx` y `Abecedario.jsx`)
 - **Revisión humana:** Pendiente
-
 
 ## 2026-11-16 · Corrección de tabla y filtro del glosario
 
@@ -211,4 +204,13 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Cambios:**
   - `src/components/Glosario/Tabla.jsx`: aplicar clase al botón de reproducción y corregir el ancho de la fila vacía.
   - `src/styles/Glosario.css`: distribuir columnas y diseñar el botón de audio con ajustes responsivos.
+- **Revisión humana:** Pendiente
+
+## 2026-11-29 · Documentar arquitectura de lógica y datos
+
+- **Autor:** Daniel Peña
+- **Herramienta / modelo:** Copilot SDK en VS Code (modelo no especificado)
+- **Prompt:** "crea un archivo docs/03-arquitectura, donde se expliquen las funciones de cada archivo dentro de las rutas /logic y /data"
+- **Cambios:**
+  - `docs/03-arquitectura.md`: documentar los módulos de lógica y acceso a Firestore, incluyendo sus funciones exportadas.
 - **Revisión humana:** Pendiente
