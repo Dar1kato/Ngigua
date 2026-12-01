@@ -144,14 +144,6 @@ export default function Admin({ palabras = [], recargar }) {
     }
   }
 
-  // El botón "Propuestas" muestra cuántas hay pendientes
-  const secciones = SECCIONES.map((s) =>
-    s.id === 'propuestas' && propuestas.length
-      ? { ...s, nombre: `Propuestas (${propuestas.length})` }
-      : s
-  )
-
-
   return (
     <main className="admin">
       <BarraLateralAdmin
