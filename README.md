@@ -31,14 +31,6 @@ Los objetivos específicos son:
 └── src
     ├── components
     │   ├── admin
-    │   │   ├── BarraLateralAdmin
-    │   │   ├── FormularioLogin
-    │   │   ├── FormularioPalabra
-    │   │   ├── PanelDiccionario
-    │   │   ├── PanelEstadisticas
-    │   │   ├── RutaProtegida
-    │   │   ├── TablaPalabras
-    │   │   └── TarjetaEstadistica
     │   ├── Diseno
     │   ├── Ficha
     │   ├── Glosario
@@ -49,7 +41,14 @@ Los objetivos específicos son:
     ├── data
     ├── logic
     ├── pages
-    └── styles
+    ├── styles
+    │
+    ├── App.jsx
+    ├── firebase.js
+    ├── .env
+    ├── AGENTS.md
+    ├── CLAUDE.md
+    └── GEMINI.md
 ```
 
 ## Declaración de uso de IA
