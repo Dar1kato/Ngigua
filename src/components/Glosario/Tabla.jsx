@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, useRef } from 'react'
 import { filtrarDatos } from '../../logic/glosario'
 import Filtros from './Filtros'
 import Paginacion from './Paginacion'
+import FormularioPropuesta from './FormularioPropuesta'
 import '../../styles/Glosario.css'
 
 // Hasta 20 palabras; en pantallas bajas se muestran menos por página.
@@ -16,6 +17,7 @@ export function Tabla({ palabras = [] }) {
     const [categoria, setCategoria] = useState('')
     const [paginaActual, setPaginaActual] = useState(1)
     const [tamañoTabla, setTamañoTabla] = useState(calcularTamañoTabla)
+    const [proponiendo, setProponiendo] = useState(false)    
 
     useEffect(() => {
         function ajustarTabla() { setTamañoTabla(calcularTamañoTabla()) }
@@ -59,6 +61,7 @@ export function Tabla({ palabras = [] }) {
     }
 
     return (
+        <>
         <section className="ng-glosario" aria-label="Vocabulario ngigua">
             <header className="ng-glosario-encabezado">
                 <div>
@@ -66,9 +69,18 @@ export function Tabla({ palabras = [] }) {
                     <h2>Vocabulario ngigua</h2>
                     <p>Descubre palabras y sus significados en español.</p>
                 </div>
-                <div className="ng-glosario-total" aria-live="polite">
-                    <strong>{itemsFiltrados.length}</strong>
-                    <span>Palabras encontradas</span>
+                <div className="ng-glosario-acciones">
+                    <button
+                        type="button"
+                        className="ng-glosario-propuesta-boton"
+                        onClick={() => setProponiendo(true)}
+                    >
+                        Tengo una propuesta
+                    </button>
+                    <div className="ng-glosario-total" aria-live="polite">
+                        <strong>{itemsFiltrados.length}</strong>
+                        <span>Palabras encontradas</span>
+                    </div>
                 </div>
             </header>
 
@@ -135,5 +147,8 @@ export function Tabla({ palabras = [] }) {
 
             <Paginacion paginaActual={paginaVisible} setPaginaActual={setPaginaActual} tamañoTabla={tamañoTabla} totalElementos={itemsFiltrados.length} />
         </section>
+
+        {proponiendo && <FormularioPropuesta onCerrar={() => setProponiendo(false)} />}
+        </>
     )
 }

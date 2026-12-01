@@ -14,22 +14,24 @@ const CATEGORIAS = [
 
 // palabra = null  -> modo "Agregar"
 // palabra = {...} -> modo "Modificar" (campos ya llenos)
-export function FormularioPalabra({ palabra = null, guardando = false, error = '', onGuardar, onCancelar }) {
-  const [datos, setDatos] = useState(() =>
-    palabra
-      ? {
-          ng: palabra.ng ?? '',
-          es: palabra.es ?? '',
-          categoria: palabra.categoria ?? 'sustantivo',
-          imagen: palabra.imagen ?? '',
-          audio: palabra.audio ?? '',
-        }
-      : VACIO
-  )
+// inicial = {...} -> modo "Agregar" con ng y es ya llenos (una propuesta de un usuario);
+//                    la categoría queda sin elegir para obligar a clasificar la palabra.
+export function FormularioPalabra({ palabra = null, inicial = null, guardando = false, error = '', onGuardar, onCancelar }) {
+  const [datos, setDatos] = useState(() => {
+    const origen = palabra ?? inicial
+    if (!origen) return VACIO
+    return {
+      ng: origen.ng ?? '',
+      es: origen.es ?? '',
+      categoria: palabra ? (palabra.categoria ?? 'sustantivo') : '',
+      imagen: origen.imagen ?? '',
+      audio: origen.audio ?? '',
+    }
+  })
   const [aviso, setAviso] = useState('')
 
   // Si la palabra trae una categoría que no está en la lista, se agrega para no perderla
-  const categorias = CATEGORIAS.some(([valor]) => valor === datos.categoria)
+  const categorias = !datos.categoria || CATEGORIAS.some(([valor]) => valor === datos.categoria)
     ? CATEGORIAS
     : [...CATEGORIAS, [datos.categoria, datos.categoria]]
 
@@ -41,6 +43,10 @@ export function FormularioPalabra({ palabra = null, guardando = false, error = '
     e.preventDefault()
     if (!datos.ng.trim() || !datos.es.trim()) {
       setAviso('Ngigua y español son obligatorios.')
+      return
+    }
+    if (!datos.categoria) {
+      setAviso('Selecciona una categoría.')
       return
     }
     setAviso('')
@@ -62,6 +68,11 @@ export function FormularioPalabra({ palabra = null, guardando = false, error = '
         <h2 id="titulo-formulario-palabra">
           {palabra ? 'Modificar palabra' : 'Agregar palabra'}
         </h2>
+        {inicial && (
+          <p className="formulario-palabra__ayuda">
+            Propuesta de un usuario: elige la categoría y revisa los datos antes de guardar.
+          </p>
+        )}
 
         <label>
           Ngigua
@@ -74,6 +85,7 @@ export function FormularioPalabra({ palabra = null, guardando = false, error = '
         <label>
           Categoría
           <select name="categoria" value={datos.categoria} onChange={cambiar}>
+            {!datos.categoria && <option value="" disabled>Selecciona una categoría</option>}
             {categorias.map(([valor, texto]) => (
               <option key={valor} value={valor}>{texto}</option>
             ))}

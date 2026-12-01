@@ -4,13 +4,15 @@ Los componentes que se ocupen para esta pagina deben crearse en /components/«No
 
 El estilo de esta página se debe modificar en /styles/Admin.css.
 */
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { cerrarSesion } from '../logic/auth'
 import { agregarPalabra, editarPalabra, eliminarPalabra } from '../logic/palabras'
+import { cargarPropuestas, eliminarPropuesta } from '../logic/propuestas'
 import BarraLateralAdmin from '../components/admin/BarraLateralAdmin'
 import PanelDiccionario from '../components/admin/PanelDiccionario'
 import PanelEstadisticas from '../components/admin/PanelEstadisticas'
+import PanelPropuestas from '../components/admin/PanelPropuestas'
 import FormularioPalabra from '../components/admin/FormularioPalabra'
 import '../styles/Admin.css'
 
@@ -18,6 +20,7 @@ import '../styles/Admin.css'
 // y una línea más en el return.
 const SECCIONES = [
   { id: 'diccionario', nombre: 'Diccionario' },
+  { id: 'propuestas', nombre: 'Propuestas' },
   { id: 'oral', nombre: 'Diccionario oral' },
   { id: 'estadisticas', nombre: 'Estadísticas (Consultas hechas)' },
 ]
@@ -32,9 +35,34 @@ export default function Admin({ palabras = [], recargar }) {
   const [seccion, setSeccion] = useState('diccionario')
   const [filtro, setFiltro] = useState({ es: '', ng: '' })
   const [formulario, setFormulario] = useState(null) // null = cerrado | { palabra: null | objeto }
+  const [propuestas, setPropuestas] = useState([])
+  const [cargandoPropuestas, setCargandoPropuestas] = useState(true)
   const [guardando, setGuardando] = useState(false)
   const [mensaje, setMensaje] = useState('')
   const [error, setError] = useState('')
+
+    // Propuestas que los usuarios enviaron desde el vocabulario
+  useEffect(() => {
+    let activo = true
+    cargarPropuestas()
+      .then((datos) => { if (activo) setPropuestas(datos) })
+      .catch((err) => {
+        console.error(err)
+        if (activo) setError('No se pudieron cargar las propuestas.')
+      })
+      .finally(() => { if (activo) setCargandoPropuestas(false) })
+    return () => { activo = false }
+  }, [])
+
+  async function recargarPropuestas() {
+    try {
+      setPropuestas(await cargarPropuestas())
+    } catch (err) {
+      console.error(err)
+      setError('No se pudieron actualizar las propuestas.')
+    }
+  }
+
 
   async function salir() {
     await cerrarSesion()
@@ -51,7 +79,7 @@ export default function Admin({ palabras = [], recargar }) {
     setFormulario({ palabra })
   }
 
-  async function guardar(datos) {
+    async function guardar(datos) {
     setError('')
     setGuardando(true)
     try {
@@ -61,6 +89,18 @@ export default function Admin({ palabras = [], recargar }) {
       } else {
         await agregarPalabra(datos)
         setMensaje('Palabra agregada.')
+
+        // Si venía de una propuesta, ya está atendida: se quita de la lista.
+        if (formulario.propuesta) {
+          try {
+            await eliminarPropuesta(formulario.propuesta.docId)
+            setMensaje('Propuesta aprobada: la palabra ya está en el vocabulario.')
+          } catch (err) {
+            console.error(err)
+            setMensaje('Palabra agregada, pero la propuesta sigue en la lista. Recházala para quitarla.')
+          }
+          await recargarPropuestas()
+        }
       }
       await recargar?.()
       setFormulario(null)
@@ -87,6 +127,30 @@ export default function Admin({ palabras = [], recargar }) {
       setError('No se pudo eliminar la palabra.')
     }
   }
+
+    async function rechazarPropuesta(propuesta) {
+    const confirmar = window.confirm(`¿Rechazar la propuesta "${propuesta.es}" → "${propuesta.ng}"?`)
+    if (!confirmar) return
+
+    setMensaje('')
+    setError('')
+    try {
+      await eliminarPropuesta(propuesta.docId)
+      await recargarPropuestas()
+      setMensaje('Propuesta rechazada.')
+    } catch (err) {
+      console.error(err)
+      setError('No se pudo rechazar la propuesta.')
+    }
+  }
+
+  // El botón "Propuestas" muestra cuántas hay pendientes
+  const secciones = SECCIONES.map((s) =>
+    s.id === 'propuestas' && propuestas.length
+      ? { ...s, nombre: `Propuestas (${propuestas.length})` }
+      : s
+  )
+
 
   return (
     <main className="admin">
@@ -117,11 +181,22 @@ export default function Admin({ palabras = [], recargar }) {
         )}
 
         {seccion === 'estadisticas' && <PanelEstadisticas totalPalabras={palabras.length} />}
+
+        {seccion === 'propuestas' && (
+          <PanelPropuestas
+            propuestas={propuestas}
+            cargando={cargandoPropuestas}
+            onAprobar={(propuesta) => abrirFormulario(null, propuesta)}
+            onRechazar={rechazarPropuesta}
+          />
+        )}
+
       </section>
 
       {formulario && (
         <FormularioPalabra
           palabra={formulario.palabra}
+          inicial={formulario.propuesta}
           guardando={guardando}
           error={error}
           onGuardar={guardar}

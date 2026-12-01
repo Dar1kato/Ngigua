@@ -1,0 +1,1 @@
+export { PanelPropuestas as default } from './PanelPropuestas.jsx'
