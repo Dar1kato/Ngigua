@@ -176,3 +176,118 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Revisión humana:** Pendiente
 
 
+## 2026-11-23 · Optimización del diseño de tarjetas
+
+- **Autor:** Emanuel Juárez Moreno
+- **Herramienta / modelo:** ChatGPT
+- **Prompt:** "Optimiza los estilos CSS existentes de las tarjetas, mejorando su distribución, espaciado, jerarquía visual y efectos de transición, sin modificar la estructura del componente."
+- **Cambios:**
+  - `src/styles/Tarjetas.css`: Ajuste de dimensiones, bordes, sombras, espaciado y transiciones.
+- **Revisión humana:** Pendiente
+
+## 2026-11-24 · Mejora de la interfaz del traductor
+
+- **Autor:** Emanuel Juárez Moreno
+- **Herramienta / modelo:** ChatGPT
+- **Prompt:** "Refactoriza los estilos CSS del traductor para mejorar la distribución de los contenedores, la consistencia visual y la presentación de los elementos interactivos, conservando la funcionalidad existente."
+- **Cambios:**
+  - `src/styles/Traductor.css`: Optimización de contenedores, campos de entrada, botones y alineación de elementos.
+- **Revisión humana:** Pendiente
+
+## 2026-11-24 · Optimización visual de los juegos
+
+- **Autor:** Emanuel Juárez Moreno
+- **Herramienta / modelo:** ChatGPT
+- **Prompt:** "Mejora las hojas de estilo existentes del memorama y del ahorcado, manteniendo la consistencia visual con la plataforma. Optimiza la distribución de los elementos y sus estados visuales sin modificar la lógica de los juegos."
+- **Cambios:**
+  - `src/styles/Memorama.css`: Ajuste de la cuadrícula, dimensiones de las tarjetas y transiciones.
+  - `src/styles/Ahorcado.css`: Optimización del teclado, dibujo SVG y distribución de los elementos.
+  - `src/styles/Juegos.css`: Mejora de la distribución de las tarjetas de selección.
+- **Revisión humana:** Pendiente
+
+## 2026-11-25 · Unificación de estilos visuales
+
+- **Autor:** Emanuel Juárez Moreno
+- **Herramienta / modelo:** ChatGPT
+- **Prompt:** "Homogeneiza los estilos CSS existentes mediante una paleta de colores consistente, propiedades de transparencia y desenfoque de fondo. Integra las imágenes culturales sin afectar la legibilidad ni la funcionalidad de los componentes."
+- **Cambios:**
+  - `src/styles/styles.css`: Ajuste de fondos, animaciones y propiedades visuales.
+  - `src/styles/Global.css`: Centralización de propiedades CSS compartidas.
+  - `src/styles/Traductor.css`: Ajuste de transparencias y contraste.
+  - `src/styles/Glosario.css`: Mejora de la presentación de tablas y filtros.
+  - `src/styles/Juegos.css`: Unificación de colores y contenedores.
+  - `src/styles/Memorama.css`: Ajuste de propiedades visuales.
+  - `src/styles/Ahorcado.css`: Homogeneización de los elementos interactivos.
+- **Revisión humana:** Pendiente
+
+## 2026-11-25 · Optimización de la barra de navegación
+
+- **Autor:** Emanuel Juárez Moreno
+- **Herramienta / modelo:** ChatGPT
+- **Prompt:** "Refactoriza los estilos de la barra de navegación mediante propiedades de transparencia, backdrop-filter y transiciones CSS. Conserva las rutas, la estructura del componente y su comportamiento responsivo."
+- **Cambios:**
+  - `src/styles/Nav.css`: Ajuste de transparencias, desenfoque, posicionamiento y pseudoclases de interacción.
+- **Revisión humana:** Pendiente
+
+## 2026-11-25 · Optimización de las transiciones del carrusel
+
+- **Autor:** Emanuel Juárez Moreno
+- **Herramienta / modelo:** ChatGPT
+- **Prompt:** "Optimiza las transiciones CSS de las tarjetas para su presentación como carrusel. Sincroniza la duración de las animaciones con las transiciones existentes del fondo y conserva la identidad visual."
+- **Cambios:**
+  - `src/styles/Tarjetas.css`: Ajuste de transiciones, animaciones y posicionamiento de las tarjetas.
+  - `src/styles/styles.css`: Sincronización visual de las animaciones del fondo.
+- **Revisión humana:** Pendiente
+
+## 2026-11-25 · Ajuste de la jerarquía tipográfica del memorama
+
+- **Autor:** Emanuel Juárez Moreno
+- **Herramienta / modelo:** ChatGPT
+- **Prompt:** "Modifica los estilos tipográficos de las tarjetas del memorama para establecer el ngigua como elemento principal y el español como elemento secundario mediante diferencias de tamaño, peso tipográfico y espaciado."
+- **Cambios:**
+  - `src/styles/Memorama.css`: Ajuste de propiedades tipográficas y jerarquía visual.
+- **Revisión humana:** Pendiente
+
+## 2026-12-02 · Refactorización de los encabezados
+
+- **Autor:** Emanuel Juárez Moreno
+- **Herramienta / modelo:** ChatGPT
+- **Prompt:** "Simplifica los estilos CSS de los encabezados, eliminando elementos decorativos innecesarios y mejorando la jerarquía tipográfica, alineación y consistencia visual."
+- **Cambios:**
+  - `src/styles/Juegos.css`: Ajuste de propiedades tipográficas, márgenes y alineación de encabezados.
+- **Revisión humana:** Pendiente
+
+## 2026-12-02 · Optimización del espacio disponible
+
+- **Autor:** Emanuel Juárez Moreno
+- **Herramienta / modelo:** ChatGPT
+- **Prompt:** "Optimiza las hojas de estilo existentes para aprovechar las dimensiones del viewport. Identifica restricciones innecesarias de ancho y alto, reduce espacios vacíos y mejora la distribución responsiva mediante Flexbox, CSS Grid y unidades relativas, sin modificar la lógica de los componentes."
+- **Cambios:**
+  - `src/styles/Global.css`: Optimización de las dimensiones generales de la interfaz.
+  - `src/styles/Ahorcado.css`: Redistribución de los elementos del juego.
+  - `src/styles/Glosario.css`: Optimización de las dimensiones de las tablas.
+  - `src/styles/Juegos.css`: Reducción de espacios vacíos entre contenedores.
+  - `src/styles/Memorama.css`: Ajuste de las dimensiones del tablero.
+  - `src/styles/Nav.css`: Optimización del espacio ocupado por la navegación.
+  - `src/styles/styles.css`: Adaptación del contenido al viewport.
+  - `src/styles/Tarjetas.css`: Ajuste de dimensiones y distribución responsiva.
+  - `src/styles/Traductor.css`: Optimización del espacio de los campos de traducción.
+- **Revisión humana:** Pendiente
+
+## 2026-12-02 · Centralización de propiedades CSS
+
+- **Autor:** Emanuel Juárez Moreno
+- **Herramienta / modelo:** ChatGPT
+- **Prompt:** "Refactoriza las reglas CSS compartidas para centralizarlas en Global.css, reduciendo la duplicación de propiedades. Revisa las restricciones dimensionales y las reglas responsivas que puedan afectar la visualización de las animaciones en monitores de mayor resolución."
+- **Cambios:**
+  - `src/styles/Global.css`: Centralización de reglas compartidas y optimización de estilos responsivos.
+- **Revisión humana:** Pendiente
+
+## 2026-12-02 · Redistribución de la navegación
+
+- **Autor:** Emanuel Juárez Moreno
+- **Herramienta / modelo:** ChatGPT
+- **Prompt:** "Adapta los estilos existentes de la barra de navegación para implementar una distribución lateral en resoluciones de escritorio mediante propiedades CSS de posicionamiento y distribución. Conserva la navegación responsiva en dispositivos móviles sin modificar los componentes JSX ni las rutas existentes."
+- **Cambios:**
+  - `src/styles/Global.css`: Ajuste del posicionamiento de la navegación y redistribución del contenido principal mediante reglas responsivas.
+- **Revisión humana:** Pendiente
