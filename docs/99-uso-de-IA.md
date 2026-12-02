@@ -341,3 +341,101 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Cambios:**
   - `docs/99-uso-de-IA.md`: Cambió todos los estados "Pendiente" y "Aprobada" a "Aprovada".
 - **Revisión humana:** Aprovada
+
+- ## 2026-11-12 · Configuración inicial de Firebase Firestore y carga de la base de datos
+
+- **Autor:** Omar Reyes
+- **Herramienta / modelo:** Gemini
+- **Prompt:** "[Resumen] Configurar Firebase Firestore en el proyecto React."
+- **Cambios:**
+  - `src/firebase.js`: Se inicializó Firebase y se configuró la instancia de Cloud Firestore (`getFirestore`) leyendo las credenciales desde variables de entorno.
+  - `.env`: Se configuraron las variables `VITE_FB_*` correspondientes al proyecto de Firebase.
+  - Colección `palabras` (Firestore): Se cargaron los registros iniciales del diccionario ngigua–español y se adaptó la lectura de datos en el frontend.
+- **Revisión humana:** aprobada
+
+## 2026-11-16 · Enlace masivo de imágenes en la colección de Firestore
+
+- **Autor:** Omar Reyes
+- **Herramienta / modelo:** Gemini
+- **Prompt:** "[Resumen] Crear un script en Node.js con Firebase Admin para enlazar automáticamente las imágenes de `public/img` con cada palabra en Firestore."
+- **Cambios:**
+  - `actualizar_imagenes.js`: Se creó el script con `firebase-admin` y `serviceAccountKey.json` para normalizar los nombres de las palabras (minúsculas, sin acentos y guiones bajos)`.
+- **Revisión humana:** aprobada
+
+## 2026-11-17 · Enlace de audios en Firestore y ajuste de scripts de Node
+
+- **Autor:** Omar Reyes
+- **Herramienta / modelo:** Gemini
+- **Prompt:** "[Resumen] Crear el script para vincular los audios de `public/audio` a los documentos de Firestore y corregir errores de compatibilidad de módulos."
+- **Cambios:**
+  - `actualizar_audios.cjs` → `actualizar_audios.js`: Se implementó el script con `firebase-admin` para asociar los archivos de audio al campo `audio` de cada palabra en Firestore y se unificó la extensión de `.cjs` a `.js`.
+- **Revisión humana:** aprobada
+
+## 2026-11-18 · Limpieza de registros duplicados en Firestore
+
+- **Autor:** Omar Reyes
+- **Herramienta / modelo:** Gemini
+- **Prompt:** "[Resumen] Eliminar documentos duplicados en la colección `palabras` de Firestore para dejar únicamente entradas únicas."
+- **Cambios:**
+  - `eliminar_duplicados.js`: Se creó el script de mantenimiento para detectar y borrar entradas repetidas en la colección `palabras`, dejando la base depurada en ~510 registros únicos.
+- **Revisión humana:** aprobada
+
+## 2026-11-22 · Seguridad de Firestore, colección `admins` y conexión con Auth
+
+- **Autor:** Omar Reyes
+- **Herramienta / modelo:** Gemini
+- **Prompt:** "[Resumen] Proteger la base de datos en Firestore para que cualquiera pueda leer el diccionario pero solo administradores autenticados puedan escribir."
+- **Cambios:**
+  - `src/firebase.js`: Se integró `getAuth` y se exportó `auth` junto con `db`.
+  - Reglas de Cloud Firestore y colección `admins` (Firebase Console): Se configuraron reglas de seguridad con lectura pública (`allow read: if true`) y escritura restringida a usuarios autenticados registrados en la colección `admins`.
+- **Revisión humana:** aprobada
+
+- ## 2026-11-22 · CRUD de palabras en el panel de administración
+
+- **Autor:** Omar Reyes
+- **Herramienta / modelo:** Gemini
+- **Prompt:** "para agregar, editar y eliminar vamos con esto en admin"
+- **Cambios:**
+  - `src/logic/palabras.js`: Se implementaron las operaciones CRUD contra la colección `palabras` en Firestore (`obtenerPalabras`, `agregarPalabra`, `editarPalabra` y `eliminarPalabra`).
+  - `src/components/Admin/Admin.jsx`: Se integró el formulario para agregar y editar entradas, un buscador en tiempo real y la tabla de gestión con botones de edición y eliminación con confirmación.
+- **Revisión humana:** aprobada
+
+## 2026-11-23 · Migración de imágenes y audios a Firebase Storage
+
+- **Autor:** Omar Reyes
+- **Herramienta / modelo:** Gemini
+- **Prompt:** "Como se carga la colecion a storage de firebase." / "pero quiero que los audios e imagenes se suban a storage y estan de manera local"
+- **Cambios:**
+  - `subir_multimedia_storage.js`: Se creó y ejecutó el script con `firebase-admin` para subir los archivos de `public/img` y `public/audio` al bucket `diccionario-ngigua.firebasestorage.app` y actualizar en lotes las URLs públicas en Firestore (305 imágenes y 235 audios enlazados).
+  - Reglas de Firebase Storage (Firebase Console): Se configuró lectura pública y escritura restringida a usuarios registrados en la colección `admins` de Firestore.
+- **Revisión humana:** aprobada
+
+## 2026-11-24 · Respaldo local (fallback) para multimedia
+
+- **Autor:** Omar Reyes
+- **Herramienta / modelo:** Gemini
+- **Prompt:** "las imagenes se cargan de manera local por eso esas carptetas estan con la siguiente direccion C:\Users\omare\OneDrive\Escritorio\Ngigua\public, revisa que ya no se utilice esa ruta"
+- **Cambios:**
+  - `src/logic/multimedia.js`: Se crearon las funciones `obtenerRutaLocal`, `manejarErrorImagen` y `reproducirAudioConRespaldo` para priorizar la carga desde Firebase Storage y usar `public/img` o `public/audio` únicamente si falla la descarga.
+- **Revisión humana:** aprobada
+## 2026-11-28 · Optimización de imágenes a WebP y limpieza de Firebase Storage
+
+- **Autor:** Omar Reyes
+- **Herramienta / modelo:** Gemini
+- **Prompt:** imagenes de la base de datos a web "
+- **Cambios:**
+  - Firebase Storage (`img/`) y Firestore (`palabras`): Se convirtieron 305 imágenes existentes y se enlazaron 17 imágenes adicionales con nombres dispares a formato `.webp` (reducción de peso de ~90%–99%), corrigiendo la entrada `Hichado` a `Hinchado`.
+- **Revisión humana:** aprobada
+
+- 2026-12-01 · Generación de imágenes con Inteligencia Artificial
+Autor: Omar Reyes
+
+Herramienta / modelo: Gemini (Imagen)
+
+Prompt: "hazme imágenes para [palabra] en estilo de ilustración infantil " (solicitudes específicas para cada palabra de la lista).
+
+Cambios:
+
+Se generó el banco de ilustraciones para el diccionario (incluyendo Hualacate, Huitlacoche, Izote, Maguey, Mezquite, Nixtamal, Olote, Pescado, Piedra, Pirul, Pollo, Pulga, Reboso, Sábila, Sal, Temolote de molcajete, Tierra y Tortuga), manteniendo siempre a los mismos personajes y el estilo visual de acuarela sobre fondo blanco para ilustrar cada concepto.
+
+Revisión humana: aprobada
