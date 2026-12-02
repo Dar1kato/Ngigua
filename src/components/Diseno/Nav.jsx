@@ -79,7 +79,7 @@ export default function Nav() {
 
         <ul id="ng-nav-lista" className={`ng-nav-lista${menuAbierto ? ' ng-nav-abierto' : ''}`}>
           <li><NavLink end to={RUTAS.inicio} className={claseEnlace} onClick={cerrarMenus}>Inicio</NavLink></li>
-          <li><NavLink to={RUTAS.traduccion} className={claseEnlace} onClick={cerrarMenus}>Traducción</NavLink></li>
+          <li><NavLink to={RUTAS.traduccion} className={claseEnlace} onClick={cerrarMenus}>Traductor</NavLink></li>
           <li><NavLink to={RUTAS.vocabulario} className={claseEnlace} onClick={cerrarMenus}>Vocabulario</NavLink></li>
           <li className="ng-nav-juegos" ref={juegosRef}>
             <div className="ng-nav-grupo">

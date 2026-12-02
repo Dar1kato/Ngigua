@@ -192,3 +192,5 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Cambios:**
   - `src/styles/styles.css`: Corrige la ruta de la imagen de fondo para servirla desde `public/`.
 - **Revisión humana:** Pendiente
+
+

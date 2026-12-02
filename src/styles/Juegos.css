@@ -44,130 +44,107 @@ body:has(.ng-juegos) {
   pointer-events: none;
 }
 
-.ng-juegos .ng-juegos-encabezado { margin-bottom: clamp(22px, 4vw, 36px); }
-.ng-juegos .ng-juegos-etiqueta {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--ng-acento);
-  font-size: .7rem;
-  font-weight: 650;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.ng-juegos .ng-juegos-etiqueta::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  flex: 0 0 7px;
-  background: currentColor;
-  transform: rotate(45deg);
-}
+/* Encabezado y tarjetas exclusivos de la página de juegos. */
+.ng-juegos .ng-juegos-encabezado { margin-bottom: clamp(18px, 3vw, 28px); }
 .ng-juegos .ng-juegos-encabezado h1 {
-  margin: 12px 0 8px;
+  margin: 0 0 8px;
   color: var(--ng-texto);
-  font-size: clamp(2.6rem, 6vw, 4.5rem);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -.055em;
+  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.035em;
 }
 .ng-juegos .ng-juegos-encabezado p {
   color: var(--ng-muted);
   font-size: .95rem;
   margin: 0;
-  max-width: 52ch;
+  max-width: 70ch;
 }
-
-/* Se reutiliza Tarjeta sin alterar las tarjetas de otras rutas. */
-.ng-juegos .contenedor-tarjetas {
+.ng-juegos .ng-juegos-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 26px);
   align-items: stretch;
-  gap: clamp(14px, 2.5vw, 26px);
-  margin: 0;
-  padding: 0;
 }
-.ng-juegos .tarjeta {
-  width: 100%;
-  min-width: 0;
+.ng-juegos .ng-juego-tarjeta {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   overflow: hidden;
   border: 1px solid var(--ng-borde);
   border-radius: 16px;
   background: #111910a0;
-  color: var(--ng-texto);
-  box-shadow: none;
-  text-align: left;
-  transition: border-color .25s, background .25s, transform .25s, box-shadow .25s;
+  transition: border-color .25s, box-shadow .25s;
   animation: ng-juegos-entrada .65s .1s both;
 }
-.ng-juegos .tarjeta:nth-child(2) { animation-delay: .2s; }
-.ng-juegos .tarjeta:hover, .ng-juegos .tarjeta:focus-within {
+.ng-juegos .ng-juego-tarjeta:nth-child(2) { animation-delay: .2s; }
+.ng-juegos .ng-juego-tarjeta:hover,
+.ng-juegos .ng-juego-tarjeta:focus-within {
   border-color: #ddc08b80;
-  background: #35432cbd;
   box-shadow: 0 12px 28px #12181160;
 }
-.ng-juegos .tarjeta img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: center;
-  filter: saturate(.8) sepia(.08);
+.ng-juegos .ng-juego-portada {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 0;
+  aspect-ratio: 2 / 1;
+  padding: 8px 14px;
+  background: radial-gradient(ellipse at 50% 40%, #3b4a34, #263328 65%, #202b22);
   border-bottom: 1px solid var(--ng-borde);
 }
-.ng-juegos .tarjeta-contenido {
+.ng-juegos .ng-juego-portada svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 230px;
+  transition: transform .35s ease;
+}
+.ng-juegos .ng-juego-tarjeta:hover .ng-juego-portada svg { transform: scale(1.035); }
+.ng-juegos .ng-juego-contenido {
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: stretch;
-  min-width: 0;
   padding: clamp(16px, 2.5vw, 25px);
-  gap: 10px;
+  gap: 9px;
 }
-.ng-juegos .tarjeta h2, .ng-juegos .tarjeta h3 {
+.ng-juegos .ng-juego-contenido h2 {
   color: var(--ng-texto);
-  font-size: clamp(1.25rem, 2.3vw, 1.7rem);
-  font-weight: 500;
-  line-height: 1.2;
+  font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+  font-weight: 600;
   letter-spacing: -.025em;
-  text-align: left;
+  line-height: 1.2;
   margin: 0;
+  text-align: left;
 }
-.ng-juegos .tarjeta p {
+.ng-juegos .ng-juego-contenido p {
   color: var(--ng-muted);
   font-size: .9rem;
-  line-height: 1.5;
-  margin: 0 0 8px;
+  line-height: 1.55;
+  margin: 0 0 10px;
   text-align: left;
 }
-.ng-juegos .tarjeta-contenido > a, .ng-juegos .tarjeta-contenido > button {
-  margin-top: auto;
-}
-.ng-juegos .tarjeta button, .ng-juegos .tarjeta a:not(:has(button)) {
-  display: block;
+.ng-juegos .ng-juego-enlace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   width: 100%;
   min-height: 44px;
+  margin-top: auto;
   padding: 12px 16px;
-  border: 1px solid transparent;
-  border-radius: 8px;
+  border: 1px solid #ddc08b90;
+  border-radius: 9px;
   background: var(--ng-acento);
-  color: #293225;
+  color: #202a21;
   font: inherit;
-  font-size: .88rem;
   font-weight: 650;
-  line-height: 1.3;
-  text-align: center;
+  font-size: .9rem;
   text-decoration: none;
-  cursor: pointer;
-  transition: background .2s, color .2s;
+  transition: background .2s;
 }
-.ng-juegos .tarjeta-contenido > a:has(button) { display: block; text-decoration: none; }
-.ng-juegos .tarjeta-contenido > a button { margin: 0; }
-.ng-juegos .tarjeta button:hover, .ng-juegos .tarjeta a:not(:has(button)):hover { background: #f0dcb2; }
-.ng-juegos a:focus-visible, .ng-juegos button:focus-visible {
+.ng-juegos .ng-juego-enlace:hover { background: #f0dcb2; color: #202a21; }
+.ng-juegos .ng-juego-enlace:focus-visible {
   outline: 2px solid var(--ng-acento);
   outline-offset: 3px;
 }
@@ -177,13 +154,13 @@ body:has(.ng-juegos) {
 }
 @media (max-width: 620px) {
   .ng-juegos { width: calc(100% - 20px); padding: 22px 15px; border-radius: 16px; }
-  .ng-juegos .contenedor-tarjetas { grid-template-columns: minmax(0, 1fr); }
-  .ng-juegos .tarjeta img { aspect-ratio: 16 / 9; }
+  .ng-juegos .ng-juegos-grid { grid-template-columns: minmax(0, 1fr); }
+  .ng-juegos .ng-juego-portada { aspect-ratio: 2 / 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ng-juegos, .ng-juegos *, .ng-juegos *::before, .ng-juegos *::after {
     animation: none !important;
     transition: none !important;
   }
-  .ng-juegos .tarjeta:hover { transform: none; }
+  .ng-juegos .ng-juego-tarjeta:hover .ng-juego-portada svg { transform: none; }
 }
