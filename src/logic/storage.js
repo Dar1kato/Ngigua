@@ -68,3 +68,19 @@ export async function subirArchivo(archivo, carpeta = 'img') {
   await uploadBytes(archivoRef, cuerpoSubida, metadata);
   return await getDownloadURL(archivoRef);
 }
+export async function obtenerUrlStorage(rutaOUrl) {
+  if (!rutaOUrl || !String(rutaOUrl).trim()) return '';
+
+  const valor = String(rutaOUrl).trim();
+  if (/^(https?:\/\/|\/)/i.test(valor)) {
+    return valor;
+  }
+
+  try {
+    const archivoRef = ref(storage, valor);
+    return await getDownloadURL(archivoRef);
+  } catch (error) {
+    console.error('Error al obtener archivo de Firebase Storage:', valor, error);
+    return '';
+  }
+}
