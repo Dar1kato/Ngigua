@@ -1,4 +1,4 @@
-/* Ngigua | Ajuste global de pantalla. Importar al final de App.jsx.
+/* Ngigua | Global.css: distribución general y pantalla completa. Importar al final de App.jsx.
    No se oculta el scroll vertical: si el contenido realmente no cabe,
    sigue siendo accesible (móviles, zoom, palabras largas, formularios). */
 :root { --ng-alto-nav: 64px; }
@@ -58,10 +58,6 @@ body { margin: 0; display: block; min-width: 0; min-height: 100vh; min-height: 1
 #root .traductor .traductor-formulario { margin-bottom: 16px; }
 #root .traductor .traductor-resultado { min-height: 110px; padding: 16px; }
 @media (min-width: 769px) {
-  /* 10 cartas, 5 columnas y 2 filas. La altura limita su ancho. */
-  #root .memorama .memorama-tablero { width: 100%; max-width: min(900px, max(420px, calc((100vh - 300px) * 1.875 + 40px))); max-width: min(900px, max(420px, calc((100dvh - 300px) * 1.875 + 40px))); gap: 10px; }
-  #root .ng-juegos .tarjeta img { aspect-ratio: auto; height: clamp(115px, 30vh, 270px); }
-  #root .ng-juegos .tarjeta-contenido { padding: 16px; gap: 7px; }
   #root .ng-juegos .tarjeta p { margin-bottom: 4px; }
   #root .ng-inicio .ng-hero { padding-top: 8px; }
   #root .ng-inicio .ng-hero h1 { font-size: clamp(2.5rem, min(6.5vw, 9vh), 7.4rem); }
@@ -84,4 +80,273 @@ body { margin: 0; display: block; min-width: 0; min-height: 100vh; min-height: 1
 }
 @media (max-width: 850px) {
   .ng-nav-global .ng-nav-lista { max-height: calc(100dvh - var(--ng-alto-nav)); }
+}
+
+/* Distribución adaptable de las herramientas públicas. */
+/* Sólo rutas públicas que usan la identidad visual Ngigua. */
+body:has(#root :is(.ng-inicio, .traductor, .ng-glosario, .ng-juegos, .memorama, .ahorcado)) {
+  --ng-margen-pantalla: clamp(10px, 1.4vw, 24px);
+  --ng-relleno-pantalla: clamp(16px, 2.2vmin, 32px);
+  margin: 0;
+  display: block;
+  min-width: 0;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-y: auto;
+}
+
+/* Elimina el marco estrecho de #root y usa la altura real del navegador. */
+#root:has(:is(.ng-inicio, .traductor, .ng-glosario, .ng-juegos, .memorama, .ahorcado)) {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+#root:has(:is(.ng-inicio, .traductor, .ng-glosario, .ng-juegos, .memorama, .ahorcado)) > .ng-nav-global {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.ng-nav-global .ng-nav-contenedor {
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(14px, 2.4vw, 40px);
+}
+
+/* También funciona si la página está dentro de un contenedor de ruta. */
+#root > :not(.ng-nav-global):has(:is(.traductor, .ng-glosario, .ng-juegos, .memorama, .ahorcado)) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Todas las herramientas comparten el mismo margen y llenan el espacio
+   restante bajo el Nav. La altura puede crecer si el contenido lo requiere. */
+#root :is(.traductor, .ng-glosario, .ng-juegos, .memorama, .ahorcado) {
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  width: calc(100% - var(--ng-margen-pantalla) * 2);
+  max-width: none;
+  min-width: 0;
+  margin: var(--ng-margen-pantalla) auto;
+  padding: var(--ng-relleno-pantalla);
+  border-radius: clamp(14px, 2vmin, 24px);
+}
+#root :is(.ng-juegos, .memorama, .ahorcado) {
+  display: flex;
+  flex-direction: column;
+}
+#root :is(.ng-juegos-encabezado, .memorama-encabezado, .ahorcado-encabezado) {
+  margin-bottom: clamp(12px, 2vh, 24px);
+}
+
+/* INICIO: se conserva la superposición de navegación y fotografía. */
+#root:has(> .ng-inicio):has(> .ng-nav-global) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(100vh, auto);
+  grid-template-rows: minmax(100dvh, auto);
+}
+#root:has(> .ng-inicio) > .ng-nav-global {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+#root .ng-inicio {
+  width: 100%;
+  max-width: none;
+  flex: 1 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--ng-margen-pantalla);
+}
+#root:has(> .ng-nav-global) > .ng-inicio {
+  grid-area: 1 / 1;
+  padding-top: calc(var(--ng-alto-nav, 74px) + var(--ng-margen-pantalla) + 8px);
+}
+#root .ng-inicio .ng-interior {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(18px, 3vmin, 42px);
+}
+@media (max-width: 1050px) {
+  #root:has(> .ng-nav-global) > .ng-inicio {
+    padding-top: calc(max(74px, var(--ng-alto-nav, 74px)) + var(--ng-margen-pantalla) + 8px);
+  }
+}
+
+/* TRADUCTOR: ambos paneles ocupan la altura disponible; el resultado crece. */
+#root .traductor {
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: var(--ng-margen-pantalla);
+  align-items: stretch;
+}
+#root .traductor .traductor-principal {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 3vmin, 42px);
+}
+#root .traductor .traductor-visual {
+  padding: clamp(18px, 2.5vmin, 32px);
+}
+#root .traductor .traductor-resultado {
+  flex: 1 0 auto;
+  min-height: clamp(140px, 22vh, 260px);
+  justify-content: center;
+  padding: clamp(16px, 2.5vmin, 30px);
+}
+#root .traductor .traductor-marco-imagen {
+  aspect-ratio: auto;
+  height: clamp(180px, 43vh, 560px);
+  max-height: none;
+  max-width: none;
+}
+#root .traductor .traductor-marco-imagen img { object-fit: contain; }
+@media (max-width: 850px) {
+  #root .traductor { grid-template-columns: minmax(0, 1fr); }
+  #root .traductor .traductor-marco-imagen { height: clamp(180px, 45vw, 340px); }
+  #root .traductor .traductor-visual-vacio { min-height: 190px; }
+}
+
+/* JUEGOS: las dos tarjetas llenan la sección, sin estirar las letras.
+   Compatible con las nuevas portadas SVG y las tarjetas anteriores. */
+#root .ng-juegos :is(.ng-juegos-grid, .contenedor-tarjetas) {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--ng-margen-pantalla);
+  margin: 0;
+  padding: 0;
+}
+#root .ng-juegos :is(.ng-juego-tarjeta, .tarjeta) {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+#root .ng-juegos .ng-juego-portada {
+  flex: 1 0 auto;
+  aspect-ratio: auto;
+  min-height: clamp(150px, 27vh, 300px);
+}
+#root .ng-juegos .ng-juego-portada svg {
+  width: 100%;
+  height: clamp(130px, 36vh, 420px);
+  max-height: none;
+}
+#root .ng-juegos .tarjeta img {
+  flex: 1 0 auto;
+  height: clamp(160px, 35vh, 440px);
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+#root .ng-juegos :is(.ng-juego-contenido, .tarjeta-contenido) {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(16px, 2.5vmin, 30px);
+}
+#root .ng-juegos :is(.ng-juego-enlace, .tarjeta-contenido > a) { margin-top: auto; }
+@media (max-width: 620px) {
+  #root .ng-juegos :is(.ng-juegos-grid, .contenedor-tarjetas) { grid-template-columns: minmax(0, 1fr); }
+  #root .ng-juegos .ng-juego-portada svg { height: clamp(140px, 38vw, 220px); }
+  #root .ng-juegos .tarjeta img { height: clamp(150px, 43vw, 250px); }
+}
+
+/* MEMORAMA: aprovecha el ancho y la altura, sin cartas gigantes verticales. */
+#root .memorama .memorama-tablero {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  flex: 1 0 auto;
+  gap: clamp(10px, 1.4vmin, 20px);
+}
+@media (min-width: 769px) {
+  #root .memorama .memorama-tablero {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: minmax(clamp(125px, 20vh, 220px), 1fr);
+  }
+  #root .memorama .memorama-tarjeta { aspect-ratio: auto; min-height: 0; }
+  #root .memorama .memorama-carta { min-height: 0; }
+  #root .memorama .memorama-imagen { max-height: clamp(115px, 34vh, 380px); }
+}
+
+/* AHORCADO: el tablero crece; dibujo y controles aprovechan sus paneles. */
+#root .ahorcado .ahorcado-tablero { flex: 1 0 auto; gap: var(--ng-margen-pantalla); }
+#root .ahorcado .ahorcado-panel-juego {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+}
+#root .ahorcado .ahorcado-reiniciar { align-self: center; }
+@media (min-width: 761px) {
+  #root .ahorcado .ahorcado-dibujo { max-width: min(85%, clamp(150px, 38vh, 360px)); }
+  #root .ahorcado .ahorcado-panel-dibujo { gap: clamp(8px, 1.5vh, 18px); }
+}
+
+/* VOCABULARIO: filtros arriba, tabla en medio y paginación al final. */
+#root .ng-glosario {
+  display: grid;
+  grid-template-rows: auto auto minmax(min-content, 1fr) auto;
+  align-items: start;
+}
+#root .ng-glosario .ng-glosario-tabla { align-self: stretch; }
+#root .ng-glosario .ng-glosario-pie { align-self: end; }
+@media (min-width: 621px) {
+  #root .ng-glosario .ng-glosario-tabla:has(tbody tr:nth-child(7)) table { height: 100%; }
+}
+
+/* Mantener todo accesible en móviles, zoom o ventanas de poca altura. */
+@media (max-width: 768px) {
+  body:has(#root :is(.ng-inicio, .traductor, .ng-glosario, .ng-juegos, .memorama, .ahorcado)) {
+    --ng-margen-pantalla: 10px;
+    --ng-relleno-pantalla: 15px;
+  }
+  #root .memorama .memorama-tablero { flex: 0 0 auto; }
+}
+@media (max-width: 520px) {
+  #root .traductor :is(.traductor-principal, .traductor-visual) { padding: 16px; }
+  #root .ng-inicio .ng-interior { padding: 16px; }
+}
+
+
+#root .ng-inicio .ng-contador {
+  z-index: 6;
+  text-shadow: 0 2px 12px #101810b0;
+  pointer-events: none;
+}
+@media (min-width: 1051px) {
+  #root .ng-inicio .ng-contador {
+    top: clamp(18px, 3vmin, 42px);
+    right: clamp(18px, 3vmin, 42px);
+    bottom: auto;
+    left: auto;
+    font-size: clamp(3rem, 6vmin, 6rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .ng-inicio .ng-contador { display: none; }
 }

@@ -117,7 +117,10 @@ export default function MenuAprendizaje() {
   const escena = ESCENAS[indice]
   const herramienta = escena.herramienta
  
-  const detenido = pausado || sobreCarrusel || focoCarrusel
+ const detenido =
+    pausado ||
+    (transcurrido >= INTRO + 250 &&
+        (sobreCarrusel || focoCarrusel))
   const porcentaje = Math.min(100, Math.floor(transcurrido / INTRO * 100))
 
   useEffect(() => {
