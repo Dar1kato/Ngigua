@@ -1,52 +1,69 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import {
   getTraduccionEspañol,
   getTraduccionNgigua,
 } from '../../logic/traductor'
+import { obtenerUrlStorage } from '../../logic/storage'
 import '../../styles/Traductor.css'
-
 
 const normalizar = (texto) => typeof texto === 'string'
   ? texto.trim().normalize('NFC').toLowerCase()
   : ''
 
-function obtenerImagen(item) {
-  const img = typeof item.img === 'string' ? item.img.trim() : ''
-  const base = import.meta.env.BASE_URL
-
-  if (/^https?:\/\//i.test(img)) return img
-  if (img.startsWith('/img/')) return `${base}${img.slice(1)}`
-  if (img.startsWith('img/')) return `${base}${img}`
-  if (img && !img.includes('/') && /\.(jpg|jpeg|png|webp|gif|avif)$/i.test(img)) {
-    return `${base}img/${encodeURIComponent(img)}`
-  }
-  if (img) return null
-
-  const es = typeof item.es === 'string' ? item.es.trim() : ''
-  if (!es) return null
-  const nombre = es.charAt(0).toUpperCase() + es.slice(1).toLowerCase()
-  return `${base}img/${encodeURIComponent(nombre)}.jpg`
-}
-
 function PanelVisual({ consulta, coincidencias }) {
+  const [urlImagen, setUrlImagen] = useState('')
+  const [cargandoImagen, setCargandoImagen] = useState(false)
   const [errorImagen, setErrorImagen] = useState(false)
+
   const item = coincidencias.length === 1 ? coincidencias[0] : null
-  const imagen = item ? obtenerImagen(item) : null
-  const mostrarImagen = imagen && !errorImagen
+  const rutaImagen = item ? (item.imagen || item.img || '') : ''
+
+  useEffect(() => {
+    let activo = true
+
+    async function cargarImagen() {
+      if (!rutaImagen) {
+        setUrlImagen('')
+        setErrorImagen(false)
+        setCargandoImagen(false)
+        return
+      }
+
+      setCargandoImagen(true)
+      setErrorImagen(false)
+
+      const url = await obtenerUrlStorage(rutaImagen)
+      if (activo) {
+        setUrlImagen(url)
+        setCargandoImagen(false)
+      }
+    }
+
+    cargarImagen()
+    return () => {
+      activo = false
+    }
+  }, [rutaImagen])
+
+  const mostrarImagen = Boolean(urlImagen) && !errorImagen
   const mensaje = !consulta
     ? 'Esperando traducción'
     : coincidencias.length > 1
       ? 'Hay varias coincidencias'
       : !item
         ? 'Sin representación visual'
-        : 'Imagen no disponible'
+        : cargandoImagen
+          ? 'Cargando imagen...'
+          : 'Imagen no disponible'
   const detalle = !consulta
     ? ''
     : coincidencias.length > 1
       ? 'No se puede asociar una única imagen con seguridad.'
       : !item
         ? 'No se encontró una entrada que coincida con la traducción.'
-        : 'No se pudo mostrar una imagen para esta palabra.'
+        : cargandoImagen
+          ? ''
+          : 'No se pudo mostrar una imagen para esta palabra.'
 
   return (
     <aside className="traductor-visual" aria-label="Representación visual" aria-live="polite">
@@ -55,12 +72,11 @@ function PanelVisual({ consulta, coincidencias }) {
         <figure className="traductor-figura">
           <div className="traductor-marco-imagen">
             <img
-              src={imagen}
+              src={urlImagen}
               alt={`Representación de ${item.es}`}
               onError={() => setErrorImagen(true)}
             />
           </div>
-         
         </figure>
       ) : (
         <div className="traductor-visual-vacio">
@@ -104,8 +120,6 @@ export function Traductor({ palabras = [] }) {
     setResultado(busqueda.trim() ? traducir(busqueda, nuevaDireccion) : null)
   }
 
-  // Asociar la imagen a la búsqueda realizada, no al texto que se está escribiendo.
-  // Comprobamos los dos idiomas para evitar imágenes de significados incorrectos.
   const coincidencias = consulta && normalizar(resultado)
     ? palabras.filter(item =>
         normalizar(isEspañol ? item.es : item.ng) === normalizar(consulta) &&
@@ -171,7 +185,7 @@ export function Traductor({ palabras = [] }) {
       </div>
 
       <PanelVisual
-        key={JSON.stringify([consulta, isEspañol, resultado, coincidencias.map(item => item.img)])}
+        key={JSON.stringify([consulta, isEspañol, resultado, coincidencias.map(item => item.imagen || item.img)])}
         consulta={consulta}
         coincidencias={coincidencias}
       />
