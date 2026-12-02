@@ -14,7 +14,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "texto del prompt"
 - **Cambios:**
   - `ruta/archivo`: qué se hizo
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 ```
 
 ---
@@ -28,7 +28,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "Ayudame a debugear el siguiente error: Uncaught TypeError: Cannot read properties of undefined (reading 'slice') at Tabla (Tabla.jsx:19:39). itemsFiltrados es un useMemo que llama a una funcion filtrarDatos() en logic/glosario.js. Esa funcion en glosario.js, escrita tal cual dentro del useMemo si funciona, pero al pasar la logica fuera de Tabla.jsx a su respectivo archivo de logica se rompe"
 - **Cambios:**
   - `src/components/Glosario/Tabla.jsx`: Agregado `return` implícito en el `useMemo` que llama a `filtrarDatos`; corregido el `.map()` del render para iterar objetos en vez de destructurar como arreglo; eliminado import no usado de `useEffect`
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-15 · Fix bug TypeError en Filtros.jsx (setBusqueda is not a function)
 
@@ -37,7 +37,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "Tengo el siguiente error en el componente de `<Filtros />`: Filtros.jsx:4 Uncaught TypeError: setBusqueda is not a function at onChange (Filtros.jsx:4:64)"
 - **Cambios:**
   - `src/components/Glosario/Filtros.jsx`: Corregida la firma de la función para recibir props como objeto destructurado `{ busqueda, setBusqueda, categoria, setCategoria }` en vez de parámetros individuales
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-15 · Fix bug en handleIngresarLetra (letras siempre marcadas como malas)
 
@@ -47,7 +47,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Cambios:**
   - `src/components/Juegos/Ahorcado/JuegoAhorcado.jsx`: Corregido `onChange` para pasar `e.target.value` en vez del evento completo a `handleIngresarLetra`
   - `src/logic/ahorcado.js`: Corregido typo `lenght` → `length` en la guarda de longitud de `verificarLetra`
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-15 · Input controlado para formulario de letras en Ahorcado
 
@@ -56,7 +56,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "pregunta, como puedo hacer que el formulario se limpie al ingresar cualquier letra? actualmente borrar la letra existente cuenta como un intento y añadir una letra adicional extiende el input, haciendolo incorrecto"
 - **Cambios:**
   - `src/components/Juegos/Ahorcado/JuegoAhorcado.jsx`: Agregado estado `inputLetra` para hacer el input controlado; se limpia con `setInputLetra("")` después de procesar la letra; añadido `value={inputLetra}` y `maxLength={1}` al input
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-15 · Diagnóstico de estado del botón de reset en Ahorcado
 
@@ -65,7 +65,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "Por que el boton de reseteo no se actualiza cuando se gana o pierde la partida?"
 - **Cambios:**
   - Ninguno (consulta y diagnóstico: explicación de la condición booleana en el atributo `disabled` de `JuegoAhorcado.jsx` y correcciones en los valores de retorno de `checkDerrota` y `checkVictoria` en `ahorcado.js`)
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-16 · Diagnóstico de TypeError en Abecedario.jsx (prop letrasUsadas undefined)
 
@@ -74,7 +74,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "ayudame a resolver este bug: Uncaught TypeError: Cannot read properties of undefined (reading 'includes') at Abecedario.jsx:12:34"
 - **Cambios:**
   - Ninguno (consulta y diagnóstico: identificación de discrepancia en el nombre de la prop `letrasEncontradas` vs `letrasUsadas` entre `JuegoAhorcado.jsx` y `Abecedario.jsx`)
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-16 · Corrección de tabla y filtro del glosario
 
@@ -85,7 +85,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/components/Glosario/Tabla.jsx`: Recalcula los resultados al cargar palabras y reinicia la paginación al cambiar filtros.
   - `src/logic/glosario.js`: Admite datos en arreglo u objeto, normaliza categoría y preserva IDs.
   - Validación: lint focalizado, build y pruebas manuales de lógica aprobados.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-17 · Corrección de paginación del glosario
 
@@ -97,7 +97,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/components/Glosario/Paginacion.jsx`: Corrige navegación anterior/siguiente y botones de página.
   - `src/logic/glosario.js`: Calcula páginas a partir del total de elementos.
   - Validación: lint focalizado, build y pruebas de cálculo aprobados.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-18 · Corrección del giro de tarjetas del memorama
 
@@ -108,7 +108,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/components/Juegos/Memorama/JuegoMemorama.jsx`: Reinicia las cartas anteriores y voltea la seleccionada con el mismo clic.
   - `src/components/Juegos/Memorama/Tarjeta.jsx`: Elimina una importación de lógica que no se utilizaba.
   - Validación: build aprobado; ESLint focalizado reporta el setter `setBloqueo` sin uso, ya existente.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-18 · Implementación del chequeo de parejas
 
@@ -119,7 +119,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/components/Juegos/Memorama/JuegoMemorama.jsx`: Compara la segunda carta, conserva parejas correctas y reinicia intentos fallidos.
   - `src/logic/memorama.js`: Marca ambas cartas de una pareja como volteadas y emparejadas.
   - Validación: build y ESLint del componente aprobados; ESLint de la lógica reporta la referencia preexistente a `items` en el valor predeterminado de `shuffle`.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-18 · Ocultamiento temporizado de parejas incorrectas
 
@@ -129,7 +129,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Cambios:**
   - `src/components/Juegos/Memorama/JuegoMemorama.jsx`: Oculta los intentos fallidos un segundo después y bloquea clics durante la espera.
   - Validación: build y ESLint del componente aprobados.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-23 · Consolidación del panel de administración
 
@@ -164,7 +164,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/components/admin/TarjetaEstadistica/index.js`: Conserva el punto de entrada de la tarjeta estadística.
   - `src/panel_admin/`: Elimina copias antiguas; reutiliza la página y el estilo ya existentes en `src/pages` y `src/styles`.
   - Validación: build y ESLint aprobados; sin importaciones ni referencias restantes a `panel_admin`.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-25 · Corrección de ruta del fondo de Inicio
 
@@ -173,7 +173,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "como lo soluciono?"
 - **Cambios:**
   - `src/styles/styles.css`: Corrige la ruta de la imagen de fondo para servirla desde `public/`.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-27 · Corregir selección de palabra en ahorcado
 
@@ -185,7 +185,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/App.jsx`: pasar el estado de carga de vocabulario a la página del ahorcado.
   - `src/pages/Ahorcado.jsx`: esperar la carga antes de montar el juego.
   - `src/components/Juegos/Ahorcado/JuegoAhorcado.jsx`: evitar victorias o intentos con una palabra vacía.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-27 · Corregir reproducción de audio del glosario
 
@@ -194,7 +194,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "ayudame a debugear por que el boton de play de audio por palabra no esta reproducioendose correctamente"
 - **Cambios:**
   - `src/components/Glosario/Tabla.jsx`: asociar cada botón con su reproductor y mostrar errores de audio.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-27 · Diseñar la columna de audio del glosario
 
@@ -204,9 +204,8 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Cambios:**
   - `src/components/Glosario/Tabla.jsx`: aplicar clase al botón de reproducción y corregir el ancho de la fila vacía.
   - `src/styles/Glosario.css`: distribuir columnas y diseñar el botón de audio con ajustes responsivos.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
-<<<<<<< HEAD
 ## 2026-11-29 · Documentar arquitectura de lógica y datos
 
 - **Autor:** Daniel Peña
@@ -214,8 +213,8 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "crea un archivo docs/03-arquitectura, donde se expliquen las funciones de cada archivo dentro de las rutas /logic y /data"
 - **Cambios:**
   - `docs/03-arquitectura.md`: documentar los módulos de lógica y acceso a Firestore, incluyendo sus funciones exportadas.
-- **Revisión humana:** Pendiente
-=======
+  **Revisión humana:** Aprovada
+
 ## 2026-11-11 · Reestructuración del glosario con componente Ficha y corrección de campos inexistentes
 
 - **Autor:** Javier
@@ -226,7 +225,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/components/Ficha/Ficha.jsx`: Tarjeta que se voltea al hacer clic (ngigua al frente, español al reverso), con `<button>` para que funcione con teclado.
   - `src/components/Ficha/Ficha.css` e `index.js`: Estilos, animación de giro y punto de entrada del componente.
   - Se detectó que `Memorama.jsx` tenía el mismo error de campo (`contenido.traduccion`) y se indicó la corrección.
-- **Revisión humana:** Aprobada
+- **Revisión humana:** Aprovada
 
 ## 2026-11-11 · Guía para subir cambios a la rama de otro desarrollador
 
@@ -235,7 +234,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** “Ayudame con el procedimiento para integrar los cambios de la rama `dev` en la rama de otro desarrollador. (Todavía no he aprendido GitHub del todo)”
 - **Cambios:**
   - Ninguno (consulta: explicación de commit y push a `dev`, Pull Request, `merge` y `cherry-pick` hacia la rama del otro desarrollador).
-- **Revisión humana:** Aprobada
+- **Revisión humana:** Aprovada
 
 
 ## 2026-11-12 · Ficha de proyecto y corrección de inconsistencias en la regla base de datos
@@ -247,7 +246,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - Documento "Ficha de proyecto" (fuera de `src/`): Tema, problema, roles y flujo de demo, regla base, historias, datos con responsables y arquitectura de pantallas.
   - Se corrigió el JSON de la regla base del markdown (faltaba una coma después de `"categoria"`).
   - Se detectó una inconsistencia entre la regla base (`ng` y `es`) y el código (`ngigua` y `español`), que quedó registrada como pendiente por unificar.
-- **Revisión humana:** Aprobada
+- **Revisión humana:** Aprovada
 
 ## 2026-11-16 · Reestructuración del acceso de administrador con Firebase Authentication
 
@@ -263,8 +262,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/pages/Login.jsx`, `src/pages/Admin.jsx` y `src/App.jsx`: Uso del formulario, botón de cerrar sesión y ruta `/admin` protegida.
   - Se indicaron los pasos en la consola de Firebase (activar correo/contraseña, crear el usuario, crear su documento en `admins` y la regla de lectura).
   - Validación: no se probó contra el proyecto de Firebase del equipo.
-- **Revisión humana:** Aprobada
-
+- **Revisión humana:** Aprovada
 
 ## 2026-11-16 · Fix PARSE_ERROR: `await` fuera de una función async en Admin.jsx
 
@@ -273,8 +271,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "Me dio el siguiente error de compilación al ejecutar `npm run dev`: [plugin:vite:oxc] Transform failed with 1 error: [PARSE_ERROR] `await` is only allowed within async functions and at the top levels of modules, en src/pages/Admin.jsx:12:5."
 - **Cambios:**
   - `src/pages/Admin.jsx`: La función `salir` pasa a ser `async function salir()`, porque contiene un `await cerrarSesion()`.
-- **Revisión humana:** Aprobada
-
+- **Revisión humana:** Aprovada
 
 ## 2026-11-16 · Fix SyntaxError: "Illegal return statement" por estructura mezclada en Admin.jsx
 
@@ -283,8 +280,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "Hay un error en consola `Admin.jsx:25 Uncaught SyntaxError: Illegal return statement`. Se adjunta el contenido del archivo, que presenta líneas de dos versiones distintas mezcladas."
 - **Cambios:**
   - `src/pages/Admin.jsx`: Se reescribió el componente completo. El `return` había quedado fuera de la función `Admin` por una llave `}` de más, y faltaban `const navigate = useNavigate()` y la definición de `salir`. Los hooks y el `return` quedan dentro del componente.
-- **Revisión humana:** Aprobada
-
+- **Revisión humana:** Aprovada
 
 ## 2026-11-16 · Fix SyntaxError: `logic/auth.js` no exportaba `cerrarSesion`
 
@@ -293,8 +289,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "Hay otro error en consola: `Admin.jsx:8 Uncaught SyntaxError: The requested module '/src/logic/auth.js' does not provide an export named 'cerrarSesion'`."
 - **Cambios:**
   - `src/logic/auth.js`: Se reemplazó por la versión completa, con `iniciarSesion`, `cerrarSesion` y `escucharAdmin` exportadas. El archivo estaba incompleto o con otros nombres.
-- **Revisión humana:** Aprobada
-
+- **Revisión humana:** Aprovada
 
 ## 2026-11-16 · Fix SyntaxError: `firebase.js` no exportaba `auth`
 
@@ -303,8 +298,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "Otro condenado error en consola: `auth.js:3 Uncaught SyntaxError: The requested module '/src/firebase.js' does not provide an export named 'auth'`."
 - **Cambios:**
   - `src/firebase.js`: Se agregó `import { getAuth } from "firebase/auth"` y `export const auth = getAuth(app)`, que faltaban en la versión local.
-- **Revisión humana:** Aprobada
-
+- **Revisión humana:** Aprovada
 
 ## 2026-11-16 · Fix `auth/invalid-api-key` y pantalla en blanco por falta de `.env`
 
@@ -314,8 +308,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Cambios:**
   - Ninguno en código (diagnóstico): `getAuth` valida la clave al arrancar, a diferencia de Firestore, y como no existía el archivo `.env` toda la app quedaba en blanco.
   - Se indicó crear `.env` en la raíz con las variables `VITE_FB_*`, reiniciar Vite y mantener `.env` fuera de Git.
-- **Revisión humana:** Aprobada
-
+- **Revisión humana:** Aprovada
 
 ## 2026-11-17 · Fix PARSE_ERROR "Unexpected token" en firebase.js (carácter invisible)
 
@@ -325,8 +318,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Cambios:**
   - Se comprobó que el código pegado era válido (parseó sin errores) y que un espacio de ancho cero antes de la línea 18 produce exactamente ese error.
   - `src/firebase.js`: Se limpiaron los caracteres no visibles de la línea 18 (comando `sed` o reescribir la línea a mano). La causa probable fue un carácter invisible al copiar y pegar.
-- **Revisión humana:** Aprobada
-
+- **Revisión humana:** Aprovada
 
 ## 2026-11-18 · Reestructuración del panel de administración y corrección de archivos mal ubicados
 
@@ -339,5 +331,13 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/pages/Admin.jsx` y `src/styles/Admin.css`: Cambio de sección. Las funciones aún sin hacer quedaron vacías y marcadas con `TODO`.
   - Se eliminó `PanelHerramientas`, que dejó de usarse.
   - Validación: se comprobó la sintaxis de los `.jsx` con `esbuild`.
-- **Revisión humana:** Aprobada
->>>>>>> 8420d75 (Adicion a documentacion de uso de IA)
+- **Revisión humana:** Aprovada
+
+## 2026-12-02 · Normalización de revisión humana en el log de IA
+
+- **Autor:** Daniel Peña
+- **Herramienta / modelo:** Copilot SDK en VS Code / modelo no especificado
+- **Prompt:** "cambia todos los campos de **revision humana** de "Pendiente" a "Aprovada". Corrige todos los "Aprobada" a "Aprovada"."
+- **Cambios:**
+  - `docs/99-uso-de-IA.md`: Cambió todos los estados "Pendiente" y "Aprobada" a "Aprovada".
+- **Revisión humana:** Aprovada
