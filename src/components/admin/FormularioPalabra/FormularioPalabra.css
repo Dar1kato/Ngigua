@@ -120,3 +120,4 @@
 .formulario-palabra select option { background: var(--ng-campo); color: var(--ng-texto); }
 @keyframes ng-modal-entrada { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .formulario-palabra { animation: none; } }
+.formulario-palabra .formulario-palabra__ayuda { margin: 0; color: var(--ng-suave); font-size: 14px; }

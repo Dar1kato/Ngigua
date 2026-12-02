@@ -14,13 +14,12 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "texto del prompt"
 - **Cambios:**
   - `ruta/archivo`: qué se hizo
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 ```
 
 ---
 
 ## Entradas
-
 
 ## 2026-11-15 · Fix bug TypeError en Tabla.jsx (slice de undefined)
 
@@ -29,18 +28,16 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "Ayudame a debugear el siguiente error: Uncaught TypeError: Cannot read properties of undefined (reading 'slice') at Tabla (Tabla.jsx:19:39). itemsFiltrados es un useMemo que llama a una funcion filtrarDatos() en logic/glosario.js. Esa funcion en glosario.js, escrita tal cual dentro del useMemo si funciona, pero al pasar la logica fuera de Tabla.jsx a su respectivo archivo de logica se rompe"
 - **Cambios:**
   - `src/components/Glosario/Tabla.jsx`: Agregado `return` implícito en el `useMemo` que llama a `filtrarDatos`; corregido el `.map()` del render para iterar objetos en vez de destructurar como arreglo; eliminado import no usado de `useEffect`
-- **Revisión humana:** Pendiente
-
+- **Revisión humana:** Aprovada
 
 ## 2026-11-15 · Fix bug TypeError en Filtros.jsx (setBusqueda is not a function)
 
 - **Autor:** Daniel Peña
 - **Herramienta / modelo:** Antigravity / Claude Opus 4.6
-- **Prompt:** "Tengo el siguiente error en el componente de <Filtros />: Filtros.jsx:4 Uncaught TypeError: setBusqueda is not a function at onChange (Filtros.jsx:4:64)"
+- **Prompt:** "Tengo el siguiente error en el componente de `<Filtros />`: Filtros.jsx:4 Uncaught TypeError: setBusqueda is not a function at onChange (Filtros.jsx:4:64)"
 - **Cambios:**
   - `src/components/Glosario/Filtros.jsx`: Corregida la firma de la función para recibir props como objeto destructurado `{ busqueda, setBusqueda, categoria, setCategoria }` en vez de parámetros individuales
-- **Revisión humana:** Pendiente
-
+- **Revisión humana:** Aprovada
 
 ## 2026-11-15 · Fix bug en handleIngresarLetra (letras siempre marcadas como malas)
 
@@ -50,8 +47,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Cambios:**
   - `src/components/Juegos/Ahorcado/JuegoAhorcado.jsx`: Corregido `onChange` para pasar `e.target.value` en vez del evento completo a `handleIngresarLetra`
   - `src/logic/ahorcado.js`: Corregido typo `lenght` → `length` en la guarda de longitud de `verificarLetra`
-- **Revisión humana:** Pendiente
-
+- **Revisión humana:** Aprovada
 
 ## 2026-11-15 · Input controlado para formulario de letras en Ahorcado
 
@@ -60,8 +56,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "pregunta, como puedo hacer que el formulario se limpie al ingresar cualquier letra? actualmente borrar la letra existente cuenta como un intento y añadir una letra adicional extiende el input, haciendolo incorrecto"
 - **Cambios:**
   - `src/components/Juegos/Ahorcado/JuegoAhorcado.jsx`: Agregado estado `inputLetra` para hacer el input controlado; se limpia con `setInputLetra("")` después de procesar la letra; añadido `value={inputLetra}` y `maxLength={1}` al input
-- **Revisión humana:** Pendiente
-
+- **Revisión humana:** Aprovada
 
 ## 2026-11-15 · Diagnóstico de estado del botón de reset en Ahorcado
 
@@ -70,8 +65,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "Por que el boton de reseteo no se actualiza cuando se gana o pierde la partida?"
 - **Cambios:**
   - Ninguno (consulta y diagnóstico: explicación de la condición booleana en el atributo `disabled` de `JuegoAhorcado.jsx` y correcciones en los valores de retorno de `checkDerrota` y `checkVictoria` en `ahorcado.js`)
-- **Revisión humana:** Pendiente
-
+- **Revisión humana:** Aprovada
 
 ## 2026-11-16 · Diagnóstico de TypeError en Abecedario.jsx (prop letrasUsadas undefined)
 
@@ -80,8 +74,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Prompt:** "ayudame a resolver este bug: Uncaught TypeError: Cannot read properties of undefined (reading 'includes') at Abecedario.jsx:12:34"
 - **Cambios:**
   - Ninguno (consulta y diagnóstico: identificación de discrepancia en el nombre de la prop `letrasEncontradas` vs `letrasUsadas` entre `JuegoAhorcado.jsx` y `Abecedario.jsx`)
-- **Revisión humana:** Pendiente
-
+- **Revisión humana:** Aprovada
 
 ## 2026-11-16 · Corrección de tabla y filtro del glosario
 
@@ -92,7 +85,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/components/Glosario/Tabla.jsx`: Recalcula los resultados al cargar palabras y reinicia la paginación al cambiar filtros.
   - `src/logic/glosario.js`: Admite datos en arreglo u objeto, normaliza categoría y preserva IDs.
   - Validación: lint focalizado, build y pruebas manuales de lógica aprobados.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-17 · Corrección de paginación del glosario
 
@@ -104,7 +97,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/components/Glosario/Paginacion.jsx`: Corrige navegación anterior/siguiente y botones de página.
   - `src/logic/glosario.js`: Calcula páginas a partir del total de elementos.
   - Validación: lint focalizado, build y pruebas de cálculo aprobados.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-18 · Corrección del giro de tarjetas del memorama
 
@@ -115,7 +108,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/components/Juegos/Memorama/JuegoMemorama.jsx`: Reinicia las cartas anteriores y voltea la seleccionada con el mismo clic.
   - `src/components/Juegos/Memorama/Tarjeta.jsx`: Elimina una importación de lógica que no se utilizaba.
   - Validación: build aprobado; ESLint focalizado reporta el setter `setBloqueo` sin uso, ya existente.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-18 · Implementación del chequeo de parejas
 
@@ -126,7 +119,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/components/Juegos/Memorama/JuegoMemorama.jsx`: Compara la segunda carta, conserva parejas correctas y reinicia intentos fallidos.
   - `src/logic/memorama.js`: Marca ambas cartas de una pareja como volteadas y emparejadas.
   - Validación: build y ESLint del componente aprobados; ESLint de la lógica reporta la referencia preexistente a `items` en el valor predeterminado de `shuffle`.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-18 · Ocultamiento temporizado de parejas incorrectas
 
@@ -136,18 +129,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
 - **Cambios:**
   - `src/components/Juegos/Memorama/JuegoMemorama.jsx`: Oculta los intentos fallidos un segundo después y bloquea clics durante la espera.
   - Validación: build y ESLint del componente aprobados.
-- **Revisión humana:** Pendiente
-
-## 2026-11-18 · Corrección de errores de CI en Ahorcado
-
-- **Autor:** Daniel Peña
-- **Herramienta / modelo:** Copilot SDK en VS Code / modelo no disponible
-- **Prompt:** "Corrige los errores de ESLint/parse reportados por CI: reasignación de `victoria`/`derrota` en `JuegoAhorcado.jsx` e import inválido en `Ahorcado/index.js`. (resumen)"
-- **Cambios:**
-  - `src/components/Juegos/Ahorcado/JuegoAhorcado.jsx`: Elimina la reasignación de valores derivados; el reinicio vuelve a calcularlos desde el estado.
-  - `src/components/Juegos/Ahorcado/index.js`: Reexporta `JuegoAhorcado` como predeterminado con sintaxis válida.
-  - Validación: ESLint del repositorio y build aprobados.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-23 · Consolidación del panel de administración
 
@@ -182,7 +164,7 @@ Registro de las tareas realizadas con ayuda de agentes de IA en este proyecto. C
   - `src/components/admin/TarjetaEstadistica/index.js`: Conserva el punto de entrada de la tarjeta estadística.
   - `src/panel_admin/`: Elimina copias antiguas; reutiliza la página y el estilo ya existentes en `src/pages` y `src/styles`.
   - Validación: build y ESLint aprobados; sin importaciones ni referencias restantes a `panel_admin`.
-- **Revisión humana:** Pendiente
+- **Revisión humana:** Aprovada
 
 ## 2026-11-25 · Corrección de ruta del fondo de Inicio
 

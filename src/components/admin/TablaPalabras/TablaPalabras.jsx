@@ -2,7 +2,12 @@ import './TablaPalabras.css'
 
 const clave = (p) => p.docId ?? p.id
 
-export function TablaPalabras({ palabras = [], seleccionada = null, onSeleccionar }) {
+export function TablaPalabras({
+  palabras = [],
+  seleccionada = null,
+  onSeleccionar,
+  vacio = 'Aún no hay palabras cargadas.',
+}) {
   return (
     <div className="tabla-palabras">
       <table>
@@ -16,7 +21,7 @@ export function TablaPalabras({ palabras = [], seleccionada = null, onSelecciona
           {palabras.length === 0 ? (
             <tr>
               <td colSpan="2" className="tabla-palabras__vacio">
-                Aún no hay palabras cargadas.
+                {vacio}
               </td>
             </tr>
           ) : (

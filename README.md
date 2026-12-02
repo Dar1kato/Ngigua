@@ -1,16 +1,62 @@
-# React + Vite
+# Plataforma de conservación y aprendizaje de la lengua Ngigua
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Autores:
 
-Currently, two official plugins are available:
+- Daniel Peña Cruz
+- Javier Atlixqueño Barcenas
+- Omar Reyres Gonzales
+- Emanuel Juarez Moreno
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Introducción
 
-## React Compiler
+El ngigua, también conocida como popoloca, es una lengua indígena perteneciente a la familia lingüistica otomangue, considerada una de las más grandes en México. Esta lengua es hablada en diversads comunidades del sur del estado de Puebla, como San Marcos Tlacoyalco y San José Buenavista. Durante muchos años los hablantes del ngigua sufrieron discriminación que los llevaron a abandonar la lengua y dejar de eseñarla. Hoy, el ngigua se encuentra en un proceso de revitalización, por lo que es importante buscar nuevas formas de apoyar su aprendizaje, consulta y uso, especialmente entre las nuevas generaciones. En este contexto, las herramientas digitales pueden ofrecer un espacio adicional de contacto cotidiano con la lengua.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Objetivo
 
-## Expanding the ESLint configuration
+Este trabajo presenta una plataforma web de aprendizaje del ngigua que reúne un traductor bidireccional entre ngigua y español, un vocabulario presentado en fichas y juegos para practicar. El objetivo general es desarrollar una plataforma web que apoye el aprendizaje, la consulta y el uso del ngigua.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Los objetivos específicos son:
+
+1. Definir y poblar la base de vocabulario con una estructura común.
+2. Implementar los módulos de traductor, vocabulario y juegos para el usuario.
+3. Desarrollar un panel de administración para gestionar los datos y consultar estadísticas de uso.
+
+## Estructura del proyecto
+
+```bash
+.
+├── docs
+├── public
+│   └── img
+└── src
+    ├── components
+    │   ├── admin
+    │   ├── Diseno
+    │   ├── Ficha
+    │   ├── Glosario
+    │   ├── Juegos
+    │   │   ├── Ahorcado
+    │   │   └── Memorama
+    │   └── Traductor
+    ├── data
+    ├── logic
+    ├── pages
+    ├── styles
+    │
+    ├── App.jsx
+    ├── firebase.js
+    ├── .env
+    ├── AGENTS.md
+    ├── CLAUDE.md
+    └── GEMINI.md
+```
+
+## Declaración de uso de IA
+
+La declaración de uso de IA puede ser encontrada en `./docs/99-uso-de-IA.md`.
+
+## Licencia
+
+[![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC_BY--NC--ND_4.0-lightgrey.svg)](LICENSE)
+
+Esta obra está bajo una [Licencia Creative Commons Atribución-NoComercial-SinDerivadas 4.0 Internacional](LICENSE).
