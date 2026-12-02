@@ -2,7 +2,8 @@
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 import { getFirestore } from "firebase/firestore";
-import { getAuth } from 'firebase/auth'; 
+import { getAuth } from "firebase/auth";
+import { getStorage } from "firebase/storage"; // Agregado
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FB_API_KEY,
@@ -18,3 +19,4 @@ const analytics = getAnalytics(app);
 
 export const db = getFirestore(app);
 export const auth = getAuth(app);
+export const storage = getStorage(app); // Agregado
